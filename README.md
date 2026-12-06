@@ -69,7 +69,7 @@ No additional package installation is required.
 1. Select a national flag.
 2. Choose JavaScript or Python.
 3. Implement your sorting algorithm in the editor.
-4. Click **Apply Algorithm**.
+4. Click **Apply**.
 5. Watch the flag being sorted through animated swaps.
 6. If your implementation fails, use the contextual hints to help debug it.
 7. Shuffle the flag and try again!
