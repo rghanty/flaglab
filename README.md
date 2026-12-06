@@ -6,7 +6,7 @@ FlagLab lets you implement your own sorting algorithm and watch it execute throu
 
 ## Live Demo
 
-[Try FlagLab](YOUR_DEPLOYED_WEBSITE_URL)
+[Try FlagLab](https://rghanty.github.io/flaglab/)
 
 ## Features
 
