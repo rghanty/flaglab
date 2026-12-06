@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flag Sorter | Dijkstra's Algorithm</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hint-panel {
+            margin-top: 18px;
+            padding: 22px 24px;
+            border: 1px solid rgba(167, 139, 250, 0.24);
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.09), rgba(14, 17, 25, 0.94));
+            color: #e8e7f0;
+        }
+
+        .hint-panel[hidden] {
+            display: none !important;
+        }
+
+        .hint-panel-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 8px;
+        }
+
+        .hint-kicker {
+            margin: 0 0 7px;
+            color: #a78bfa;
+            font: 600 10px/1.4 "DM Mono", monospace;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .hint-panel h3 {
+            margin: 0;
+            color: #f4f1ff;
+            font-size: 17px;
+        }
+
+        .hint-description {
+            margin: 7px 0 15px;
+            color: #a8a7b8;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .hint-content {
+            min-height: 48px;
+            padding: 13px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 9px;
+            background: rgba(5, 7, 12, 0.42);
+            color: #d8d4e8;
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .hint-panel-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .hint-progress {
+            color: #858397;
+            font: 11px "DM Mono", monospace;
+        }
+
+        .hint-button {
+            padding: 9px 13px;
+            border: 1px solid rgba(167, 139, 250, 0.45);
+            border-radius: 8px;
+            background: rgba(167, 139, 250, 0.13);
+            color: #c4b5fd;
+            cursor: pointer;
+            font: 600 12px "DM Mono", monospace;
+            transition: background 160ms ease, opacity 160ms ease;
+        }
+
+        .hint-button:hover:not(:disabled) {
+            background: rgba(167, 139, 250, 0.23);
+        }
+
+        .hint-button:disabled {
+            cursor: default;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 560px) {
+            .hint-panel {
+                padding: 18px;
+            }
+
+            .hint-panel-header,
+            .hint-panel-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">FLAG<span>LAB</span></div>
+        <div class="nav-label">ALGORITHM PLAYGROUND</div>
+    </nav>
+
+    <main class="container">
+
+        <header class="hero">
+            <p class="eyebrow"> </p>
+            <h1>Sort the <span>chaos.</span></h1>
+            <p class="subtitle">
+                Write one algorithm to rearrange all the flags.
+            </p>
+        </header>
+
+        <section class="playground">
+
+            <div class="panel flag-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">01 / PLAYGROUND</p>
+                        <h2>The Flag</h2>
+                    </div>
+
+                    <select id="flagSelect">
+                        <option value="netherlands">Netherlands</option>
+                        <option value="germany">Germany</option>
+                        <option value="france">France</option>
+                        <option value="italy">Italy</option>
+                        <option value="austria">Austria</option>
+                        <option value="ireland">Ireland</option>
+                        <option value="belgium">Belgium</option>
+                        <option value="romania">Romania</option>
+                        <option value="russia">Russia</option>
+                        <option value="hungary">Hungary</option>
+                        <option value="bulgaria">Bulgaria</option>
+                        <option value="luxembourg">Luxembourg</option>
+                        <option value="lithuania">Lithuania</option>
+                        <option value="estonia">Estonia</option>
+                    </select>
+                </div>
+
+                <div class="flag-container">
+                    <div class="flag-visual">
+                        <div id="flagGrid"></div>
+                    </div>
+                </div>
+
+                <div class="flag-footer">
+                    <span id="flagStatus">UNSORTED</span>
+                    <button id="shuffleBtn" class="secondary-btn">
+                        ↻ Shuffle
+                    </button>
+                </div>
+
+                <div class="legend" id="legend"></div>
+            </div>
+
+            <div class="panel editor-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">02 / YOUR ALGORITHM</p>
+                        <h2>Code Editor</h2>
+                    </div>
+                    <select id="languageSelect" class="language-select">
+                        <option value="javascript">JavaScript</option>
+                        <option value="python">Python</option>
+                    </select>
+                </div>
+
+                <div class="editor-info">
+                    <span>function sortFlag(arr) {</span>
+                    <span>EDIT BELOW ↓</span>
+                </div>
+
+                <div id="codeEditor" spellcheck="false"></div>
+
+                <div class="editor-footer">
+                    <span>Write your sorting logic</span>
+                    <button id="applyBtn" class="primary-btn">
+                        Apply Algorithm →
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="feedback-panel" id="feedback">
+            <div class="feedback-icon" id="feedbackIcon">⌘</div>
+            <div>
+                <h3 id="feedbackTitle">Ready when you are.</h3>
+                <p id="feedbackText">
+                    Write your algorithm and hit Apply to begin.
+                </p>
+            </div>
+        </section>
+
+        <section class="hint-panel" id="hintPanel" hidden aria-live="polite">
+            <div class="hint-panel-header">
+                <div>
+                    <p class="hint-kicker">A LITTLE GUIDANCE</p>
+                    <h3 id="hintTitle">Need a nudge?</h3>
+                </div>
+            </div>
+            <p class="hint-description" id="hintDescription"></p>
+            <div class="hint-content" id="hintText"></div>
+            <div class="hint-panel-footer">
+                <span class="hint-progress" id="hintProgress"></span>
+                <button class="hint-button" id="hintButton" type="button">Show me a hint</button>
+            </div>
+        </section>
+
+        <section id="algorithmInfo" class="algorithm-info">
+            <div class="info-header">
+                <span class="info-tag">CHALLENGE COMPLETED</span>
+                <h2>Behind the Algorithm</h2>
+                <p>Discover the computer science behind the Dutch National Flag problem.</p>
+            </div>
+
+            <div class="info-hero">
+                <div class="info-flag">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <div>
+                    <h3>A Problem Inspired by a Flag</h3>
+                    <p>
+                        The Dutch National Flag problem is a classic algorithmic
+                        problem associated with computer scientist Edsger W. Dijkstra.
+                        It asks us to rearrange three categories of elements into
+                        a particular order.
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <span class="info-number">1976</span>
+                    <h3>The Origins</h3>
+                    <p>
+                        The problem is associated with Edsger W. Dijkstra,
+                        a pioneer in computer science and algorithms.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <span class="info-number">3</span>
+                    <h3>Three Categories</h3>
+                    <p>
+                        The goal is to group three distinct categories
+                        of elements in a specified order.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <span class="info-number">O(n)</span>
+                    <h3>Linear Time</h3>
+                    <p>
+                        The standard three-way partitioning algorithm
+                        processes the array in linear time.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <span class="info-number">O(1)</span>
+                    <h3>Constant Space</h3>
+                    <p>
+                        It can rearrange the array in place without
+                        requiring another array.
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-footer">
+                <h3>Where is this useful?</h3>
+                <p>
+                    Three-way partitioning is particularly useful in sorting
+                    algorithms such as three-way Quicksort, especially when
+                    working with arrays containing many repeated values.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Monaco Editor -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.js"></script>
+
+    <script>
+        const starterCode = {
+            javascript: `// The flag is represented by an array called 'arr'.
+// 0 = First colour
+// 1 = Second colour
+// 2 = Third colour
+
+// Use swap(arr, i, j) to exchange two elements.
+
+// Can you sort the flag in a single pass with O(1) space?
+
+// Your code goes here...
+`,
+            python: `# The flag is represented by a list called 'arr'.
+# 0 = First colour
+# 1 = Second colour
+# 2 = Third colour
+
+# Use swap(arr, i, j) to exchange two elements.
+
+# Can you sort the flag in a single pass with O(1) space?
+
+# Your code goes here...
+`
+        };
+
+        require.config({
+            paths: {
+                vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs"
+            }
+        });
+
+        require(["vs/editor/editor.main"], function () {
+            monaco.editor.defineTheme("flaglab-dark", {
+                base: "vs-dark",
+                inherit: true,
+                rules: [],
+                colors: {
+                    "editor.background": "#0e1119",
+                    "editorLineNumber.foreground": "#555b6e",
+                    "editorLineNumber.activeForeground": "#a78bfa",
+                    "editorCursor.foreground": "#a78bfa",
+                    "editor.selectionBackground": "#38304f",
+                    "editor.lineHighlightBackground": "#151a26"
+                }
+            });
+
+            window.monacoEditor = monaco.editor.create(
+                document.getElementById("codeEditor"),
+                {
+                    value: starterCode.javascript,
+                    language: "javascript",
+                    theme: "flaglab-dark",
+                    fontFamily: "DM Mono",
+                    fontSize: 13,
+                    lineHeight: 24,
+                    tabSize: 4,
+                    automaticLayout: true,
+                    minimap: { enabled: false },
+                    scrollBeyondLastLine: false,
+                    wordWrap: "on",
+                    roundedSelection: false,
+                    padding: { top: 15, bottom: 15 },
+                    wordBasedSuggestions: "off",
+                    suggestOnTriggerCharacters: false,
+                    quickSuggestions: false,
+                    parameterHints: { enabled: false },
+                    autoClosingBrackets: "never",
+                    autoClosingQuotes: "never"
+                }
+            );
+
+            const languageSelect = document.getElementById("languageSelect");
+            const editorHeader = document.querySelector(".editor-info span");
+
+            languageSelect.addEventListener("change", function () {
+                const language = this.value;
+
+                monaco.editor.setModelLanguage(
+                    window.monacoEditor.getModel(),
+                    language
+                );
+
+                window.monacoEditor.setValue(starterCode[language]);
+
+                editorHeader.textContent = language === "python"
+                    ? "def sort_flag(arr, swap):"
+                    : "function sortFlag(arr) {";
+            });
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
